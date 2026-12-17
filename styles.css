@@ -1,0 +1,713 @@
+:root {
+  /* Pink Pastel Gradient Palette */
+  --pink-cream: #fff6f8;
+  --pink-blush: #fde4ec;
+  --pink-rose: #f9cbd9;
+  --pink-petal: #f4b7ca;
+  --pink-peach: #fde8df;
+  --text-plum: #5b2e3d;
+  --text-muted: #845162;
+
+  /* Dynamic Cursor Variables (updated in JS) */
+  --mx: 50%;
+  --my: 50%;
+  --gold-angle: 135deg;
+  --gold-shift-x: 50%;
+  --gold-shift-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-plum);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(
+    145deg,
+    var(--pink-cream) 0%,
+    var(--pink-blush) 28%,
+    var(--pink-rose) 62%,
+    var(--pink-peach) 100%
+  );
+}
+
+.page-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.58) 0%, rgba(255, 232, 240, 0) 44%),
+    linear-gradient(150deg, #fff5f8 0%, #fde1ea 34%, #f7c6d7 68%, #fbe2da 100%);
+}
+
+/* =========================================
+   Ambient Background, Mandala & Petals
+   ========================================= */
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.65;
+}
+
+.glow-orb--top {
+  width: clamp(220px, 38vw, 480px);
+  height: clamp(220px, 38vw, 480px);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, #ffeef3 0%, rgba(255, 210, 224, 0) 70%);
+}
+
+.glow-orb--center {
+  width: clamp(260px, 44vw, 540px);
+  height: clamp(260px, 44vw, 540px);
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 247, 230, 0.72) 0%, rgba(250, 205, 219, 0) 72%);
+}
+
+.glow-orb--bottom {
+  width: clamp(240px, 40vw, 500px);
+  height: clamp(240px, 40vw, 500px);
+  bottom: -10%;
+  right: -8%;
+  background: radial-gradient(circle, #ffe3d8 0%, rgba(253, 218, 225, 0) 72%);
+}
+
+.mandala-watermark {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(88vw, 68vh, 620px);
+  height: min(88vw, 68vh, 620px);
+  transform: translate(-50%, -50%);
+  color: rgba(196, 144, 62, 0.16);
+  animation: slowSpin 95s linear infinite;
+}
+
+.petal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================
+   Top Bar & Audio Controls
+   ========================================= */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) clamp(14px, 3.5vw, 36px) 4px;
+}
+
+.blessing-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.76rem, 1.6vw, 0.96rem);
+  letter-spacing: 0.12em;
+  color: #8c5918;
+  font-weight: 600;
+  user-select: none;
+}
+
+.blessing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3d280, #b37a24);
+  box-shadow: 0 0 8px rgba(212, 162, 67, 0.65);
+}
+
+.audio-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 248, 250, 0.68);
+  border: 1px solid rgba(206, 158, 72, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(132, 67, 88, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.audio-btn {
+  appearance: none;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #fffaf0;
+  background: linear-gradient(135deg, #d9a94e 0%, #b57e27 100%);
+  box-shadow: 0 2px 8px rgba(168, 114, 34, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+}
+
+.audio-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(168, 114, 34, 0.36);
+}
+
+.audio-btn:active {
+  transform: scale(0.95);
+}
+
+.audio-btn--mute {
+  background: rgba(255, 238, 243, 0.9);
+  color: #8f5d1e;
+  border: 1px solid rgba(196, 146, 62, 0.35);
+  box-shadow: none;
+}
+
+.audio-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.audio-btn--play .icon-pause,
+.audio-bar.is-playing .audio-btn--play .icon-play {
+  display: none;
+}
+
+.audio-bar.is-playing .audio-btn--play .icon-pause {
+  display: block;
+}
+
+.audio-btn--mute .icon-volume-off,
+.audio-bar.is-muted .audio-btn--mute .icon-volume-on {
+  display: none;
+}
+
+.audio-bar.is-muted .audio-btn--mute .icon-volume-off {
+  display: block;
+}
+
+.audio-bar.is-muted .audio-btn--mute {
+  background: rgba(246, 206, 218, 0.85);
+  color: #7c3f52;
+}
+
+.audio-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px;
+}
+
+.audio-status {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-plum);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.equalizer span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e5be6a, #a66f1f);
+  transition: height 0.2s ease;
+}
+
+.audio-bar.is-playing:not(.is-muted) .equalizer span {
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+.audio-bar.is-playing:not(.is-muted) .equalizer span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.audio-bar.is-playing:not(.is-muted) .equalizer span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.audio-bar.is-playing:not(.is-muted) .equalizer span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+/* =========================================
+   Center Hero Stage & Golden ST Monogram
+   ========================================= */
+.hero-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 1.5vh, 18px) clamp(16px, 4vw, 32px);
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 680px;
+  width: 100%;
+  gap: clamp(6px, 1.3vh, 14px);
+}
+
+.eyebrow-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 2.2vw, 1.32rem);
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Logo Medallion */
+.logo-medallion {
+  position: relative;
+  width: clamp(168px, min(46vw, 32vh), 310px);
+  height: clamp(168px, min(46vw, 32vh), 310px);
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  margin: clamp(2px, 0.8vh, 8px) 0;
+}
+
+.medallion-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.medallion-ring--outer {
+  inset: -7%;
+  border: 1px solid rgba(198, 148, 62, 0.42);
+  box-shadow: 0 0 28px rgba(235, 193, 108, 0.25), inset 0 0 20px rgba(255, 244, 214, 0.45);
+}
+
+.medallion-ring--inner {
+  inset: -2%;
+  border: 1px dashed rgba(196, 144, 54, 0.35);
+}
+
+.logo-glow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 245, 248, 0.65) 0%,
+    rgba(249, 214, 224, 0.35) 55%,
+    rgba(255, 224, 232, 0) 78%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Masked Golden Logo with Mouse-Cursor-Reactive Gradient */
+.gold-logo {
+  position: relative;
+  width: 80%;
+  height: 80%;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.12s ease-out;
+  filter: drop-shadow(0 4px 10px rgba(94, 52, 14, 0.32))
+    drop-shadow(0 1px 1px rgba(72, 38, 8, 0.28));
+  will-change: transform;
+}
+
+.gold-logo__base,
+.gold-logo__sheen {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: url("./assets/logo-mask.png");
+  mask-image: url("./assets/logo-mask.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.gold-logo__base {
+  background: linear-gradient(
+    var(--gold-angle),
+    #4c2b06 0%,
+    #865110 18%,
+    #be8223 36%,
+    #ebc05c 50%,
+    #b6791b 65%,
+    #6e400a 83%,
+    #d49b36 100%
+  );
+  background-size: 220% 220%;
+  background-position: var(--gold-shift-x) var(--gold-shift-y);
+}
+
+.gold-logo__sheen {
+  background: radial-gradient(
+    circle at var(--gold-shift-x) var(--gold-shift-y),
+    rgba(255, 245, 198, 0.55) 0%,
+    rgba(242, 196, 98, 0.26) 24%,
+    rgba(214, 156, 52, 0) 50%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Ornamental Lotus Divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(260px, 68vw);
+  color: #b78028;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(183, 128, 40, 0.65), transparent);
+}
+
+.divider-lotus {
+  width: 28px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Coming Soon Typography */
+.coming-soon-title {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.55rem, min(6.2vw, 4.4vh), 3.1rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.12;
+  background: linear-gradient(
+    var(--gold-angle),
+    #7f5216 0%,
+    #bc872e 32%,
+    #e0b458 52%,
+    #8f5d1a 82%,
+    #c69034 100%
+  );
+  background-size: 200% 200%;
+  background-position: var(--gold-shift-x) var(--gold-shift-y);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255, 240, 220, 0.8));
+}
+
+.subtitle-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.95rem, min(3.4vw, 2.2vh), 1.24rem);
+  line-height: 1.42;
+  color: var(--text-plum);
+  max-width: 470px;
+  padding: 0 8px;
+}
+
+/* =========================================
+   Wedding-Themed Animated Footer
+   ========================================= */
+.wedding-footer {
+  position: relative;
+  z-index: 6;
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.footer-scene {
+  width: 100%;
+  height: clamp(82px, 16vh, 148px);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.wedding-skyline {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.footer-caption {
+  position: absolute;
+  bottom: max(5px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(0.58rem, 1.3vw, 0.72rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b3d2e;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(255, 248, 240, 0.85);
+}
+
+.caption-sep {
+  color: #b87e24;
+  font-size: 0.7em;
+}
+
+/* Footer SVG Animations */
+.diya-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flicker 1.8s ease-in-out infinite alternate;
+}
+.diya--2 .diya-flame {
+  animation-delay: 0.45s;
+}
+.diya--3 .diya-flame {
+  animation-delay: 0.8s;
+}
+.diya--4 .diya-flame {
+  animation-delay: 0.25s;
+}
+
+.diya-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glowPulse 2.4s ease-in-out infinite alternate;
+}
+
+.garland-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: gentleSway 5.5s ease-in-out infinite alternate;
+}
+
+.bell-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: bellSwing 3.8s ease-in-out infinite alternate;
+}
+
+.lantern {
+  animation: lanternFloat 6s ease-in-out infinite alternate;
+}
+.lantern--2 {
+  animation-duration: 7.2s;
+  animation-delay: 1.1s;
+}
+.lantern--3 {
+  animation-duration: 6.6s;
+  animation-delay: 0.6s;
+}
+.lantern--4 {
+  animation-duration: 7.8s;
+  animation-delay: 1.7s;
+}
+
+.lotus-float {
+  animation: lotusBob 4.2s ease-in-out infinite alternate;
+}
+.lotus-float--right {
+  animation-delay: 1.4s;
+}
+
+/* =========================================
+   Keyframes
+   ========================================= */
+@keyframes slowSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(0.95, 0.96) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06, 1.09) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.98, 1.02) rotate(-1deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleSway {
+  0% {
+    transform: translateY(0px) rotate(-0.35deg);
+  }
+  100% {
+    transform: translateY(2.5px) rotate(0.35deg);
+  }
+}
+
+@keyframes bellSwing {
+  0% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes lanternFloat {
+  0% {
+    transform: translateY(4px) translateX(-2px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-9px) translateX(3px);
+    opacity: 1;
+  }
+}
+
+@keyframes lotusBob {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================================
+   Mobile & Short-Viewport Refinements
+   ========================================= */
+@media (max-width: 600px) {
+  .top-bar {
+    padding: max(10px, env(safe-area-inset-top)) 14px 2px;
+  }
+
+  .blessing-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .footer-caption {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    gap: 6px;
+  }
+
+  .audio-status {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.7rem;
+  }
+
+  .audio-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .footer-scene {
+    height: clamp(74px, 14vh, 110px);
+  }
+}
+
+@media (max-height: 620px) {
+  .logo-medallion {
+    width: clamp(128px, 27vh, 210px);
+    height: clamp(128px, 27vh, 210px);
+  }
+
+  .subtitle-text {
+    font-size: 0.88rem;
+  }
+
+  .footer-scene {
+    height: clamp(64px, 13vh, 96px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandala-watermark,
+  .diya-flame,
+  .diya-glow,
+  .garland-sway,
+  .bell-sway,
+  .lantern,
+  .lotus-float {
+    animation: none;
+  }
+}

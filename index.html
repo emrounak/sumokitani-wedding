@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>#SumokiTani — Sumangal &amp; Taniya | Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell" id="pageShell">
+    <!-- Ambient pastel glow orbs & subtle mandala watermark -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="glow-orb glow-orb--top"></div>
+      <div class="glow-orb glow-orb--center"></div>
+      <div class="glow-orb glow-orb--bottom"></div>
+
+      <!-- Subtle rotating Indian mandala watermark behind monogram -->
+      <svg class="mandala-watermark" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="0.9">
+          <circle cx="200" cy="200" r="186" stroke-dasharray="3 6" />
+          <circle cx="200" cy="200" r="168" />
+          <circle cx="200" cy="200" r="142" stroke-dasharray="2 5" />
+          <circle cx="200" cy="200" r="112" />
+          <!-- 16 lotus petals outer -->
+          <g opacity="0.75">
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(22.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(45 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(67.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(90 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(112.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(135 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(157.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(180 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(202.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(225 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(247.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(270 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(292.5 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(315 200 200)" />
+            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(337.5 200 200)" />
+          </g>
+          <!-- 8 inner geometric diamonds -->
+          <g opacity="0.6">
+            <polygon points="200,72 218,200 200,328 182,200" />
+            <polygon points="200,72 218,200 200,328 182,200" transform="rotate(45 200 200)" />
+            <polygon points="200,72 218,200 200,328 182,200" transform="rotate(90 200 200)" />
+            <polygon points="200,72 218,200 200,328 182,200" transform="rotate(135 200 200)" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Floating petals & golden dust particles -->
+      <canvas id="petalCanvas" class="petal-canvas"></canvas>
+    </div>
+
+    <!-- Top Header: Hashtag & Audio Controls -->
+    <header class="top-bar">
+      <div class="blessing-tag" aria-label="Wedding hashtag">
+        <span class="blessing-dot"></span>
+        <span>#SumokiTani</span>
+        <span class="blessing-dot"></span>
+      </div>
+
+      <div class="audio-bar" id="audioBar" role="region" aria-label="Wedding music player">
+        <button
+          type="button"
+          class="audio-btn audio-btn--play"
+          id="playPauseBtn"
+          aria-label="Play wedding music"
+          title="Play / Pause"
+        >
+          <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <div class="audio-meta">
+          <div class="equalizer" id="equalizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="audio-status" id="audioStatus">Tap to play music</span>
+        </div>
+
+        <button
+          type="button"
+          class="audio-btn audio-btn--mute"
+          id="muteBtn"
+          aria-label="Mute wedding music"
+          aria-pressed="false"
+          title="Mute / Unmute"
+        >
+          <svg class="icon icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg class="icon icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Hero Stage -->
+    <main class="hero-stage">
+      <div class="hero-card">
+        <p class="eyebrow-text">A Celebration of Love &amp; Togetherness</p>
+
+        <!-- Golden Monogram Container (Cursor-reactive golden gradient) -->
+        <div class="logo-medallion" id="logoMedallion">
+          <div class="medallion-ring medallion-ring--outer" aria-hidden="true"></div>
+          <div class="medallion-ring medallion-ring--inner" aria-hidden="true"></div>
+          <div class="logo-glow" aria-hidden="true"></div>
+
+          <div
+            class="gold-logo"
+            id="goldLogo"
+            role="img"
+            aria-label="ST Wedding Monogram"
+          >
+            <div class="gold-logo__base"></div>
+            <div class="gold-logo__sheen"></div>
+          </div>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-lotus" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2C22.5 8 22.5 14 20 19C17.5 14 17.5 8 20 2Z" fill="currentColor" />
+            <path d="M20 19C15 15 11 10 11 5C15 7 18 12 20 19Z" fill="currentColor" opacity="0.85" />
+            <path d="M20 19C25 15 29 10 29 5C25 7 22 12 20 19Z" fill="currentColor" opacity="0.85" />
+            <path d="M20 20C13 19 6 16 3 11C9 11 15 14 20 20Z" fill="currentColor" opacity="0.6" />
+            <path d="M20 20C27 19 34 16 37 11C31 11 25 14 20 20Z" fill="currentColor" opacity="0.6" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <h1 class="coming-soon-title">Coming Soon</h1>
+        <p class="subtitle-text">Two hearts, two families, one sacred beginning. Our wedding story &amp; festivities will be unveiled shortly.</p>
+      </div>
+    </main>
+
+    <!-- Wedding-Themed Animated Footer -->
+    <footer class="wedding-footer" aria-label="Decorative Indian wedding celebration footer">
+      <!-- Hanging Marigold & Kalire Garland (left & right corners of footer) -->
+      <div class="footer-scene">
+        <svg class="wedding-skyline" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="palaceGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e5bd6b" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#c9933b" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#9e6d21" stop-opacity="0.75" />
+            </linearGradient>
+            <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6ccd6" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#eab2c0" stop-opacity="0.88" />
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="55%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#f07c2b" />
+            </linearGradient>
+            <radialGradient id="diyaHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe599" stop-opacity="0.75" />
+              <stop offset="60%" stop-color="#f7b267" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#f7b267" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Floating Sky Lanterns / Sparkles -->
+          <g class="lantern lantern--1">
+            <ellipse cx="180" cy="48" rx="16" ry="18" fill="url(#diyaHalo)" />
+            <path d="M174 42 C174 37 186 37 186 42 L184 54 L176 54 Z" fill="#f7c873" opacity="0.85" />
+            <rect x="178" y="52" width="4" height="3" fill="#fff5cc" />
+          </g>
+          <g class="lantern lantern--2">
+            <ellipse cx="370" cy="34" rx="14" ry="16" fill="url(#diyaHalo)" />
+            <path d="M365 29 C365 25 375 25 375 29 L373.5 39 L366.5 39 Z" fill="#f7c873" opacity="0.75" />
+            <rect x="368.5" y="37.5" width="3" height="2.5" fill="#fff5cc" />
+          </g>
+          <g class="lantern lantern--3">
+            <ellipse cx="1075" cy="36" rx="14" ry="16" fill="url(#diyaHalo)" />
+            <path d="M1070 31 C1070 27 1080 27 1080 31 L1078.5 41 L1071.5 41 Z" fill="#f7c873" opacity="0.75" />
+            <rect x="1073.5" y="39.5" width="3" height="2.5" fill="#fff5cc" />
+          </g>
+          <g class="lantern lantern--4">
+            <ellipse cx="1265" cy="50" rx="16" ry="18" fill="url(#diyaHalo)" />
+            <path d="M1259 44 C1259 39 1271 39 1271 44 L1269 56 L1261 56 Z" fill="#f7c873" opacity="0.85" />
+            <rect x="1263" y="54" width="4" height="3" fill="#fff5cc" />
+          </g>
+
+          <!-- Background Mughal/Rajput Palace Arches & Domes Silhouette -->
+          <g opacity="0.48" transform="translate(0, -14)">
+            <path d="M0 190 V132 H70 V106 C70 92 84 82 95 76 C106 82 120 92 120 106 V132 H195 V116 C195 104 206 96 216 91 C226 96 237 104 237 116 V132 H340 V190 Z" fill="url(#archFill)" />
+            <path d="M1100 190 V132 H1203 V116 C1203 104 1214 96 1224 91 C1234 96 1245 104 1245 116 V132 H1320 V106 C1320 92 1334 82 1345 76 C1356 82 1370 92 1370 106 V132 H1440 V190 Z" fill="url(#archFill)" />
+          </g>
+
+          <!-- Swaying Marigold Toran Garland Spanning Across -->
+          <g class="garland-sway" transform="translate(0, -10)">
+            <!-- Draped string -->
+            <path d="M0 95 Q180 135 360 95 Q540 135 720 88 Q900 135 1080 95 Q1260 135 1440 95" stroke="url(#palaceGold)" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
+            <!-- Marigold blossoms along the drape -->
+            <g fill="#e59838" opacity="0.88">
+              <circle cx="90" cy="112" r="5" /><circle cx="180" cy="115" r="6" /><circle cx="270" cy="112" r="5" />
+              <circle cx="450" cy="112" r="5" /><circle cx="540" cy="113" r="6" /><circle cx="630" cy="108" r="5" />
+              <circle cx="810" cy="108" r="5" /><circle cx="900" cy="113" r="6" /><circle cx="990" cy="112" r="5" />
+              <circle cx="1170" cy="112" r="5" /><circle cx="1260" cy="115" r="6" /><circle cx="1350" cy="112" r="5" />
+            </g>
+            <!-- Jasmine drops -->
+            <g fill="#fff8ef" opacity="0.92">
+              <circle cx="180" cy="126" r="2.6" /><circle cx="540" cy="124" r="2.6" />
+              <circle cx="900" cy="124" r="2.6" /><circle cx="1260" cy="126" r="2.6" />
+            </g>
+          </g>
+
+          <!-- Centerpiece Indian Wedding Mandap Pavilion -->
+          <g class="mandap-center" transform="translate(0, -14)">
+            <!-- Dome Kalash -->
+            <line x1="720" y1="32" x2="720" y2="48" stroke="url(#palaceGold)" stroke-width="2.2" />
+            <circle cx="720" cy="40" r="3.5" fill="url(#palaceGold)" />
+            <!-- Scalloped Dome -->
+            <path d="M625 94 C645 64 685 48 720 46 C755 48 795 64 815 94 Z" fill="url(#archFill)" stroke="url(#palaceGold)" stroke-width="2" />
+            <!-- Archway & Pillars -->
+            <path d="M645 94 V178 H657 V112 C657 104 686 98 720 98 C754 98 783 104 783 112 V178 H795 V94 Z" fill="url(#palaceGold)" />
+            <!-- Hanging Mandap Chandelier / Bells -->
+            <g class="bell-sway">
+              <line x1="720" y1="98" x2="720" y2="122" stroke="url(#palaceGold)" stroke-width="1.5" />
+              <path d="M713 122 C713 117 727 117 727 122 L729 129 H711 Z" fill="url(#palaceGold)" />
+              <circle cx="720" cy="131" r="2" fill="#fff0c2" />
+            </g>
+            <!-- Sacred Mandap Kund / Varmala Lotus -->
+            <path d="M706 164 C711 153 716 150 720 144 C724 150 729 153 734 164 Z" fill="url(#flameGrad)" class="diya-flame" />
+            <rect x="698" y="164" width="44" height="10" rx="2" fill="url(#palaceGold)" />
+          </g>
+
+          <!-- Illuminated Golden Diyas with Flickering Flames -->
+          <g class="diya diya--1" transform="translate(0, -14)">
+            <circle cx="480" cy="153" r="24" fill="url(#diyaHalo)" class="diya-glow" />
+            <path d="M480 138 C484 145 485 151 480 155 C475 151 476 145 480 138 Z" fill="url(#flameGrad)" class="diya-flame" />
+            <path d="M465 157 H495 C492 165 486 168 480 168 C474 168 468 165 465 157 Z" fill="url(#palaceGold)" />
+          </g>
+
+          <g class="diya diya--2" transform="translate(0, -14)">
+            <circle cx="595" cy="155" r="22" fill="url(#diyaHalo)" class="diya-glow" />
+            <path d="M595 141 C599 148 600 153 595 157 C590 153 591 148 595 141 Z" fill="url(#flameGrad)" class="diya-flame" />
+            <path d="M581 159 H609 C606 166 601 169 595 169 C589 169 584 166 581 159 Z" fill="url(#palaceGold)" />
+          </g>
+
+          <g class="diya diya--3" transform="translate(0, -14)">
+            <circle cx="845" cy="155" r="22" fill="url(#diyaHalo)" class="diya-glow" />
+            <path d="M845 141 C849 148 850 153 845 157 C840 153 841 148 845 141 Z" fill="url(#flameGrad)" class="diya-flame" />
+            <path d="M831 159 H859 C856 166 851 169 845 169 C839 169 834 166 831 159 Z" fill="url(#palaceGold)" />
+          </g>
+
+          <g class="diya diya--4" transform="translate(0, -14)">
+            <circle cx="960" cy="153" r="24" fill="url(#diyaHalo)" class="diya-glow" />
+            <path d="M960 138 C964 145 965 151 960 155 C955 151 956 145 960 138 Z" fill="url(#flameGrad)" class="diya-flame" />
+            <path d="M945 157 H975 C972 165 966 168 960 168 C954 168 948 165 945 157 Z" fill="url(#palaceGold)" />
+          </g>
+
+          <!-- Floating Lotus Blossoms Along Bottom Edge -->
+          <g class="lotus-float lotus-float--left" transform="translate(0, -14)">
+            <path d="M295 170 C298 158 302 154 305 149 C308 154 312 158 315 170 Z" fill="#f3a6ba" />
+            <path d="M286 170 C292 160 299 158 305 170 Z" fill="#f8c3d0" />
+            <path d="M324 170 C318 160 311 158 305 170 Z" fill="#f8c3d0" />
+          </g>
+
+          <g class="lotus-float lotus-float--right" transform="translate(0, -14)">
+            <path d="M1125 170 C1128 158 1132 154 1135 149 C1138 154 1142 158 1145 170 Z" fill="#f3a6ba" />
+            <path d="M1116 170 C1122 160 1129 158 1135 170 Z" fill="#f8c3d0" />
+            <path d="M1154 170 C1148 160 1141 158 1135 170 Z" fill="#f8c3d0" />
+          </g>
+
+          <!-- Decorative Scalloped Border & Ground Base -->
+          <rect x="0" y="158" width="1440" height="32" fill="#f7d6dc" opacity="0.78" />
+          <rect x="0" y="158" width="1440" height="32" fill="url(#palaceGold)" opacity="0.22" />
+          <line x1="0" y1="158" x2="1440" y2="158" stroke="url(#palaceGold)" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <div class="footer-caption">
+        <span>With Love &amp; Blessings</span>
+        <span class="caption-sep" aria-hidden="true">&bull;</span>
+        <span>Sumangal &amp; Taniya</span>
+      </div>
+    </footer>
+  </div>
+
+  <audio id="weddingAudio" src="./assets/wedding-song.mp3" loop preload="auto" playsinline></audio>
+  <script src="./script.js"></script>
+</body>
+</html>
