@@ -3,130 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>#SumokiTani — Sumangal &amp; Taniya | Coming Soon</title>
+  <title>#SumokiTani — Sumangal &amp; Taniya | Shubho Bibaho</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit" async defer></script>
 </head>
-<body>
-  <div class="page-shell" id="pageShell">
-    <!-- Ambient pastel glow orbs & subtle mandala watermark -->
-    <div class="ambient-layer" aria-hidden="true">
-      <div class="glow-orb glow-orb--top"></div>
-      <div class="glow-orb glow-orb--center"></div>
-      <div class="glow-orb glow-orb--bottom"></div>
+<body class="is-locked">
+  <!-- Golden Monogram Click-to-Enter Preloader -->
+  <div class="site-preloader" id="sitePreloader" role="dialog" aria-modal="true" aria-label="Welcome to Sumangal and Taniya's wedding website">
+    <div class="preloader-card">
+      <div class="preloader-crest">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring preloader-ring--inner"></div>
+        <div class="preloader-monogram"></div>
+      </div>
+      <p class="preloader-text" lang="bn">শুভ বিবাহ &middot; #SumokiTani</p>
+      <p class="preloader-names">Sumangal &amp; Taniya</p>
+      <div class="preloader-bar" id="preloaderBar"><span></span></div>
+      <button type="button" class="cta-btn cta-btn--gold preloader-enter-btn" id="enterSiteBtn">
+        <span>Click to Enter</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 18V6l10 6-10 6z" />
+        </svg>
+      </button>
+    </div>
+  </div>
 
-      <!-- Subtle rotating Indian mandala watermark behind monogram -->
-      <svg class="mandala-watermark" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ambient Background Canvas & Glows -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="glow-orb glow-orb--top"></div>
+    <div class="glow-orb glow-orb--bottom"></div>
+    <canvas id="petalCanvas" class="petal-canvas"></canvas>
+  </div>
+
+  <!-- Fixed Minimal Navigation & Audio Pill -->
+  <header class="site-header" id="siteHeader">
+    <a href="#hero" class="brand-tag" aria-label="SumokiTani home">
+      <span class="blessing-dot"></span>
+      <span>#SumokiTani</span>
+      <span class="blessing-dot"></span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#countdown">Countdown</a>
+      <a href="#couple-showcase">Wedding Teaser</a>
+      <a href="#couple">Family</a>
+      <a href="#events">Celebrations</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#wishes">Best Wishes</a>
+      <a href="#game">Play</a>
+    </nav>
+
+    <div class="header-controls">
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        id="themeToggleBtn"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+        title="Toggle Dark / Light Mode"
+      >
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      </button>
+
+      <div class="audio-bar" id="audioBar" role="region" aria-label="Wedding music player">
+      <button type="button" class="audio-btn audio-btn--play" id="playPauseBtn" aria-label="Play wedding music" title="Play / Pause">
+        <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+
+      <div class="audio-meta">
+        <div class="equalizer" id="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="audio-status" id="audioStatus">Tap to play</span>
+      </div>
+
+      <button type="button" class="audio-btn audio-btn--mute" id="muteBtn" aria-label="Mute wedding music" aria-pressed="false" title="Mute / Unmute">
+        <svg class="icon icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="icon icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </button>
+    </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================
+         1. OPENING HERO — Monogram as Main Highlight
+         =================================================== -->
+    <section class="hero-section" id="hero">
+      <!-- Bengali Alpona Rotating Mandala Backdrop -->
+      <svg class="alpona-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <g stroke="currentColor" stroke-width="0.9">
-          <circle cx="200" cy="200" r="186" stroke-dasharray="3 6" />
-          <circle cx="200" cy="200" r="168" />
-          <circle cx="200" cy="200" r="142" stroke-dasharray="2 5" />
-          <circle cx="200" cy="200" r="112" />
-          <!-- 16 lotus petals outer -->
-          <g opacity="0.75">
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(22.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(45 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(67.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(90 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(112.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(135 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(157.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(180 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(202.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(225 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(247.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(270 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(292.5 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(315 200 200)" />
-            <path d="M200 16 C214 50 214 78 200 100 C186 78 186 50 200 16 Z" transform="rotate(337.5 200 200)" />
+          <circle cx="200" cy="200" r="188" stroke-dasharray="3 6" />
+          <circle cx="200" cy="200" r="170" />
+          <circle cx="200" cy="200" r="144" stroke-dasharray="2 5" />
+          <circle cx="200" cy="200" r="114" />
+          <!-- Alpona 16-petal lotus -->
+          <g opacity="0.8">
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(22.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(45 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(67.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(90 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(112.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(135 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(157.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(180 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(202.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(225 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(247.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(270 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(292.5 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(315 200 200)" />
+            <path d="M200 14 C214 48 214 78 200 100 C186 78 186 48 200 14 Z" transform="rotate(337.5 200 200)" />
           </g>
-          <!-- 8 inner geometric diamonds -->
-          <g opacity="0.6">
-            <polygon points="200,72 218,200 200,328 182,200" />
-            <polygon points="200,72 218,200 200,328 182,200" transform="rotate(45 200 200)" />
-            <polygon points="200,72 218,200 200,328 182,200" transform="rotate(90 200 200)" />
-            <polygon points="200,72 218,200 200,328 182,200" transform="rotate(135 200 200)" />
+          <!-- Alpona dots ring -->
+          <g fill="currentColor" stroke="none" opacity="0.7">
+            <circle cx="200" cy="6" r="2.2" />
+            <circle cx="200" cy="394" r="2.2" />
+            <circle cx="6" cy="200" r="2.2" />
+            <circle cx="394" cy="200" r="2.2" />
           </g>
         </g>
       </svg>
 
-      <!-- Floating petals & golden dust particles -->
-      <canvas id="petalCanvas" class="petal-canvas"></canvas>
-    </div>
-
-    <!-- Top Header: Hashtag & Audio Controls -->
-    <header class="top-bar">
-      <div class="blessing-tag" aria-label="Wedding hashtag">
-        <span class="blessing-dot"></span>
-        <span>#SumokiTani</span>
-        <span class="blessing-dot"></span>
-      </div>
-
-      <div class="audio-bar" id="audioBar" role="region" aria-label="Wedding music player">
-        <button
-          type="button"
-          class="audio-btn audio-btn--play"
-          id="playPauseBtn"
-          aria-label="Play wedding music"
-          title="Play / Pause"
-        >
-          <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5.14v14l11-7-11-7z" />
-          </svg>
-          <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-          </svg>
-        </button>
-
-        <div class="audio-meta">
-          <div class="equalizer" id="equalizer" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <span class="audio-status" id="audioStatus">Tap to play music</span>
+      <div class="hero-content">
+        <div class="bengali-blessing">
+          <span class="bengali-script" lang="bn">শুভ বিবাহ</span>
+          <span class="blessing-divider" aria-hidden="true">·</span>
+          <span class="blessing-roman">Shubho Bibaho</span>
         </div>
 
-        <button
-          type="button"
-          class="audio-btn audio-btn--mute"
-          id="muteBtn"
-          aria-label="Mute wedding music"
-          aria-pressed="false"
-          title="Mute / Unmute"
-        >
-          <svg class="icon icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
-          <svg class="icon icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
-            <line x1="22" y1="9" x2="16" y2="15" />
-            <line x1="16" y1="9" x2="22" y2="15" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Center Hero Stage -->
-    <main class="hero-stage">
-      <div class="hero-card">
-        <p class="eyebrow-text">A Celebration of Love &amp; Togetherness</p>
-
-        <!-- Golden Monogram Container (Cursor-reactive golden gradient) -->
+        <!-- Golden Monogram Centerpiece (Clean Hero Highlight) -->
         <div class="logo-medallion" id="logoMedallion">
           <div class="medallion-ring medallion-ring--outer" aria-hidden="true"></div>
           <div class="medallion-ring medallion-ring--inner" aria-hidden="true"></div>
           <div class="logo-glow" aria-hidden="true"></div>
-
-          <div
-            class="gold-logo"
-            id="goldLogo"
-            role="img"
-            aria-label="ST Wedding Monogram"
-          >
+          <div class="gold-logo" id="goldLogo" role="img" aria-label="Sumangal and Taniya ST Monogram">
             <div class="gold-logo__base"></div>
             <div class="gold-logo__sheen"></div>
           </div>
@@ -134,168 +170,561 @@
 
         <div class="ornament-divider" aria-hidden="true">
           <span class="divider-line"></span>
-          <svg class="divider-lotus" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 2C22.5 8 22.5 14 20 19C17.5 14 17.5 8 20 2Z" fill="currentColor" />
-            <path d="M20 19C15 15 11 10 11 5C15 7 18 12 20 19Z" fill="currentColor" opacity="0.85" />
-            <path d="M20 19C25 15 29 10 29 5C25 7 22 12 20 19Z" fill="currentColor" opacity="0.85" />
-            <path d="M20 20C13 19 6 16 3 11C9 11 15 14 20 20Z" fill="currentColor" opacity="0.6" />
-            <path d="M20 20C27 19 34 16 37 11C31 11 25 14 20 20Z" fill="currentColor" opacity="0.6" />
+          <!-- Bengali Paan Pata & Lotus Motif -->
+          <svg class="divider-motif" viewBox="0 0 44 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2 C26 9 29 14 22 23 C15 14 18 9 22 2 Z" fill="currentColor" />
+            <path d="M22 22 C16 18 11 13 11 7 C16 9 19 14 22 22 Z" fill="currentColor" opacity="0.75" />
+            <path d="M22 22 C28 18 33 13 33 7 C28 9 25 14 22 22 Z" fill="currentColor" opacity="0.75" />
+            <circle cx="6" cy="14" r="1.6" fill="currentColor" opacity="0.65" />
+            <circle cx="38" cy="14" r="1.6" fill="currentColor" opacity="0.65" />
           </svg>
           <span class="divider-line"></span>
         </div>
 
-        <h1 class="coming-soon-title">Coming Soon</h1>
-        <p class="subtitle-text">Two hearts, two families, one sacred beginning. Our wedding story &amp; festivities will be unveiled shortly.</p>
-      </div>
-    </main>
+        <h1 class="couple-title">Sumangal <span class="amp">&amp;</span> Taniya</h1>
+        <p class="hero-subtitle">Join our families in Kolkata as we celebrate <em class="italic">Shubho Bibaho</em> together.</p>
 
-    <!-- Wedding-Themed Animated Footer -->
-    <footer class="wedding-footer" aria-label="Decorative Indian wedding celebration footer">
-      <!-- Hanging Marigold & Kalire Garland (left & right corners of footer) -->
-      <div class="footer-scene">
-        <svg class="wedding-skyline" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="palaceGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e5bd6b" stop-opacity="0.72" />
-              <stop offset="50%" stop-color="#c9933b" stop-opacity="0.85" />
-              <stop offset="100%" stop-color="#9e6d21" stop-opacity="0.75" />
-            </linearGradient>
-            <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f6ccd6" stop-opacity="0.6" />
-              <stop offset="100%" stop-color="#eab2c0" stop-opacity="0.88" />
-            </linearGradient>
-            <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fff8d6" />
-              <stop offset="55%" stop-color="#ffd166" />
-              <stop offset="100%" stop-color="#f07c2b" />
-            </linearGradient>
-            <radialGradient id="diyaHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffe599" stop-opacity="0.75" />
-              <stop offset="60%" stop-color="#f7b267" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#f7b267" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          <!-- Floating Sky Lanterns / Sparkles -->
-          <g class="lantern lantern--1">
-            <ellipse cx="180" cy="48" rx="16" ry="18" fill="url(#diyaHalo)" />
-            <path d="M174 42 C174 37 186 37 186 42 L184 54 L176 54 Z" fill="#f7c873" opacity="0.85" />
-            <rect x="178" y="52" width="4" height="3" fill="#fff5cc" />
-          </g>
-          <g class="lantern lantern--2">
-            <ellipse cx="370" cy="34" rx="14" ry="16" fill="url(#diyaHalo)" />
-            <path d="M365 29 C365 25 375 25 375 29 L373.5 39 L366.5 39 Z" fill="#f7c873" opacity="0.75" />
-            <rect x="368.5" y="37.5" width="3" height="2.5" fill="#fff5cc" />
-          </g>
-          <g class="lantern lantern--3">
-            <ellipse cx="1075" cy="36" rx="14" ry="16" fill="url(#diyaHalo)" />
-            <path d="M1070 31 C1070 27 1080 27 1080 31 L1078.5 41 L1071.5 41 Z" fill="#f7c873" opacity="0.75" />
-            <rect x="1073.5" y="39.5" width="3" height="2.5" fill="#fff5cc" />
-          </g>
-          <g class="lantern lantern--4">
-            <ellipse cx="1265" cy="50" rx="16" ry="18" fill="url(#diyaHalo)" />
-            <path d="M1259 44 C1259 39 1271 39 1271 44 L1269 56 L1261 56 Z" fill="#f7c873" opacity="0.85" />
-            <rect x="1263" y="54" width="4" height="3" fill="#fff5cc" />
-          </g>
-
-          <!-- Background Mughal/Rajput Palace Arches & Domes Silhouette -->
-          <g opacity="0.48" transform="translate(0, -14)">
-            <path d="M0 190 V132 H70 V106 C70 92 84 82 95 76 C106 82 120 92 120 106 V132 H195 V116 C195 104 206 96 216 91 C226 96 237 104 237 116 V132 H340 V190 Z" fill="url(#archFill)" />
-            <path d="M1100 190 V132 H1203 V116 C1203 104 1214 96 1224 91 C1234 96 1245 104 1245 116 V132 H1320 V106 C1320 92 1334 82 1345 76 C1356 82 1370 92 1370 106 V132 H1440 V190 Z" fill="url(#archFill)" />
-          </g>
-
-          <!-- Swaying Marigold Toran Garland Spanning Across -->
-          <g class="garland-sway" transform="translate(0, -10)">
-            <!-- Draped string -->
-            <path d="M0 95 Q180 135 360 95 Q540 135 720 88 Q900 135 1080 95 Q1260 135 1440 95" stroke="url(#palaceGold)" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
-            <!-- Marigold blossoms along the drape -->
-            <g fill="#e59838" opacity="0.88">
-              <circle cx="90" cy="112" r="5" /><circle cx="180" cy="115" r="6" /><circle cx="270" cy="112" r="5" />
-              <circle cx="450" cy="112" r="5" /><circle cx="540" cy="113" r="6" /><circle cx="630" cy="108" r="5" />
-              <circle cx="810" cy="108" r="5" /><circle cx="900" cy="113" r="6" /><circle cx="990" cy="112" r="5" />
-              <circle cx="1170" cy="112" r="5" /><circle cx="1260" cy="115" r="6" /><circle cx="1350" cy="112" r="5" />
-            </g>
-            <!-- Jasmine drops -->
-            <g fill="#fff8ef" opacity="0.92">
-              <circle cx="180" cy="126" r="2.6" /><circle cx="540" cy="124" r="2.6" />
-              <circle cx="900" cy="124" r="2.6" /><circle cx="1260" cy="126" r="2.6" />
-            </g>
-          </g>
-
-          <!-- Centerpiece Indian Wedding Mandap Pavilion -->
-          <g class="mandap-center" transform="translate(0, -14)">
-            <!-- Dome Kalash -->
-            <line x1="720" y1="32" x2="720" y2="48" stroke="url(#palaceGold)" stroke-width="2.2" />
-            <circle cx="720" cy="40" r="3.5" fill="url(#palaceGold)" />
-            <!-- Scalloped Dome -->
-            <path d="M625 94 C645 64 685 48 720 46 C755 48 795 64 815 94 Z" fill="url(#archFill)" stroke="url(#palaceGold)" stroke-width="2" />
-            <!-- Archway & Pillars -->
-            <path d="M645 94 V178 H657 V112 C657 104 686 98 720 98 C754 98 783 104 783 112 V178 H795 V94 Z" fill="url(#palaceGold)" />
-            <!-- Hanging Mandap Chandelier / Bells -->
-            <g class="bell-sway">
-              <line x1="720" y1="98" x2="720" y2="122" stroke="url(#palaceGold)" stroke-width="1.5" />
-              <path d="M713 122 C713 117 727 117 727 122 L729 129 H711 Z" fill="url(#palaceGold)" />
-              <circle cx="720" cy="131" r="2" fill="#fff0c2" />
-            </g>
-            <!-- Sacred Mandap Kund / Varmala Lotus -->
-            <path d="M706 164 C711 153 716 150 720 144 C724 150 729 153 734 164 Z" fill="url(#flameGrad)" class="diya-flame" />
-            <rect x="698" y="164" width="44" height="10" rx="2" fill="url(#palaceGold)" />
-          </g>
-
-          <!-- Illuminated Golden Diyas with Flickering Flames -->
-          <g class="diya diya--1" transform="translate(0, -14)">
-            <circle cx="480" cy="153" r="24" fill="url(#diyaHalo)" class="diya-glow" />
-            <path d="M480 138 C484 145 485 151 480 155 C475 151 476 145 480 138 Z" fill="url(#flameGrad)" class="diya-flame" />
-            <path d="M465 157 H495 C492 165 486 168 480 168 C474 168 468 165 465 157 Z" fill="url(#palaceGold)" />
-          </g>
-
-          <g class="diya diya--2" transform="translate(0, -14)">
-            <circle cx="595" cy="155" r="22" fill="url(#diyaHalo)" class="diya-glow" />
-            <path d="M595 141 C599 148 600 153 595 157 C590 153 591 148 595 141 Z" fill="url(#flameGrad)" class="diya-flame" />
-            <path d="M581 159 H609 C606 166 601 169 595 169 C589 169 584 166 581 159 Z" fill="url(#palaceGold)" />
-          </g>
-
-          <g class="diya diya--3" transform="translate(0, -14)">
-            <circle cx="845" cy="155" r="22" fill="url(#diyaHalo)" class="diya-glow" />
-            <path d="M845 141 C849 148 850 153 845 157 C840 153 841 148 845 141 Z" fill="url(#flameGrad)" class="diya-flame" />
-            <path d="M831 159 H859 C856 166 851 169 845 169 C839 169 834 166 831 159 Z" fill="url(#palaceGold)" />
-          </g>
-
-          <g class="diya diya--4" transform="translate(0, -14)">
-            <circle cx="960" cy="153" r="24" fill="url(#diyaHalo)" class="diya-glow" />
-            <path d="M960 138 C964 145 965 151 960 155 C955 151 956 145 960 138 Z" fill="url(#flameGrad)" class="diya-flame" />
-            <path d="M945 157 H975 C972 165 966 168 960 168 C954 168 948 165 945 157 Z" fill="url(#palaceGold)" />
-          </g>
-
-          <!-- Floating Lotus Blossoms Along Bottom Edge -->
-          <g class="lotus-float lotus-float--left" transform="translate(0, -14)">
-            <path d="M295 170 C298 158 302 154 305 149 C308 154 312 158 315 170 Z" fill="#f3a6ba" />
-            <path d="M286 170 C292 160 299 158 305 170 Z" fill="#f8c3d0" />
-            <path d="M324 170 C318 160 311 158 305 170 Z" fill="#f8c3d0" />
-          </g>
-
-          <g class="lotus-float lotus-float--right" transform="translate(0, -14)">
-            <path d="M1125 170 C1128 158 1132 154 1135 149 C1138 154 1142 158 1145 170 Z" fill="#f3a6ba" />
-            <path d="M1116 170 C1122 160 1129 158 1135 170 Z" fill="#f8c3d0" />
-            <path d="M1154 170 C1148 160 1141 158 1135 170 Z" fill="#f8c3d0" />
-          </g>
-
-          <!-- Decorative Scalloped Border & Ground Base -->
-          <rect x="0" y="158" width="1440" height="32" fill="#f7d6dc" opacity="0.78" />
-          <rect x="0" y="158" width="1440" height="32" fill="url(#palaceGold)" opacity="0.22" />
-          <line x1="0" y1="158" x2="1440" y2="158" stroke="url(#palaceGold)" stroke-width="1.5" />
-        </svg>
+        <!-- Primary Call To Action + Scroll Cue -->
+        <div class="hero-cta-group">
+          <a href="#countdown" class="cta-btn cta-btn--gold" id="heroCta">
+            <span>Enter the Celebration</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" class="cta-btn cta-btn--outline" id="heroOpenWishBtn">Send Best Wishes</button>
+        </div>
       </div>
 
-      <div class="footer-caption">
-        <span>With Love &amp; Blessings</span>
-        <span class="caption-sep" aria-hidden="true">&bull;</span>
-        <span>Sumangal &amp; Taniya</span>
+      <!-- Subtle Alpona Corner Borders -->
+      <svg class="alpona-corner alpona-corner--left" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M8 132 C12 72 48 34 116 14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" />
+        <path d="M20 120 C26 78 52 46 98 30" stroke="currentColor" stroke-width="1" />
+        <circle cx="24" cy="116" r="3" fill="currentColor" opacity="0.5" />
+        <circle cx="48" cy="74" r="2.5" fill="currentColor" opacity="0.5" />
+        <circle cx="90" cy="36" r="3" fill="currentColor" opacity="0.5" />
+      </svg>
+      <svg class="alpona-corner alpona-corner--right" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M8 132 C12 72 48 34 116 14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" />
+        <path d="M20 120 C26 78 52 46 98 30" stroke="currentColor" stroke-width="1" />
+        <circle cx="24" cy="116" r="3" fill="currentColor" opacity="0.5" />
+        <circle cx="48" cy="74" r="2.5" fill="currentColor" opacity="0.5" />
+        <circle cx="90" cy="36" r="3" fill="currentColor" opacity="0.5" />
+      </svg>
+    </section>
+
+    <!-- ===================================================
+         2. COUNTDOWN TIMER (29th January 2027 · IST)
+         =================================================== -->
+    <section class="section-wrap reveal" id="countdown">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker" lang="bn">শুভক্ষণ</span>
+          <h2 class="section-title">Countdown</h2>
+          <p class="section-lead" id="countdownDateLabel">Friday, 29th January 2027 · 06:00 PM IST</p>
+        </div>
+
+        <div class="glass-card countdown-card countdown-card--wide">
+          <div class="countdown-grid" role="timer" aria-live="polite">
+            <div class="time-cell">
+              <span class="time-value" id="cdDays">00</span>
+              <span class="time-unit">Days</span>
+            </div>
+            <div class="time-cell">
+              <span class="time-value" id="cdHours">00</span>
+              <span class="time-unit">Hours</span>
+            </div>
+            <div class="time-cell">
+              <span class="time-value" id="cdMins">00</span>
+              <span class="time-unit">Minutes</span>
+            </div>
+            <div class="time-cell">
+              <span class="time-value" id="cdSecs">00</span>
+              <span class="time-unit">Seconds</span>
+            </div>
+          </div>
+          <p class="card-footnote" id="countdownFootnote">Kolkata, West Bengal</p>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- ===================================================
+         3. OUR WEDDING TEASER (Scroll-Zoom Video Showcase)
+         =================================================== -->
+    <section class="section-wrap showcase-section" id="couple-showcase">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker" lang="bn">আমাদের ভিডিও</span>
+          <h2 class="section-title">Our Wedding Teaser</h2>
+        </div>
+
+        <div class="scroll-zoom-stage" id="scrollZoomStage">
+          <div class="scroll-zoom-card" id="scrollZoomCard">
+            <div class="video-arch-frame">
+              <video id="coupleVideo" class="couple-video" controls playsinline muted loop preload="metadata" hidden></video>
+
+              <div class="video-placeholder" id="videoPlaceholder">
+                <div class="video-play-ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </div>
+                <h3 class="video-placeholder-title">Our Wedding Teaser</h3>
+                <p class="video-placeholder-copy">Coming Soon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         4. FAMILY (Sumangal & Taniya)
+         =================================================== -->
+    <section class="section-wrap reveal" id="couple">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker">Family</span>
+          <h2 class="section-title">Sumangal &amp; Taniya</h2>
+        </div>
+
+        <div class="couple-bio-grid" id="coupleBioGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         5. WEDDING CELEBRATIONS
+         =================================================== -->
+    <section class="section-wrap reveal" id="events">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker" lang="bn">অনুষ্ঠান সূচি</span>
+          <h2 class="section-title">Wedding Celebrations</h2>
+          <p class="section-lead">Dates, venues, dress codes, and Google Maps directions.</p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         6. MOMENTS TOGETHER (Rough Aspect-Ratio Photo Collage)
+         =================================================== -->
+    <section class="section-wrap reveal" id="gallery">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker" lang="bn">আমাদের মুহূর্ত</span>
+          <h2 class="section-title">Moments Together</h2>
+        </div>
+
+        <div class="rough-collage" id="albumsGrid"></div>
+
+        <div class="gallery-toggle-wrap" id="galleryToggleWrap" hidden>
+          <button type="button" class="cta-btn cta-btn--outline" id="toggleAllPhotosBtn">View All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lightbox Modal for Expanded Collage Images -->
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      <div class="lightbox-panel">
+        <header class="lightbox-header">
+          <div>
+            <h3 class="lightbox-title" id="lightboxTitle">Album</h3>
+            <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+          </div>
+          <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close gallery">&times;</button>
+        </header>
+
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Previous photo">&#10094;</button>
+          <div class="lightbox-media" id="lightboxMedia"></div>
+          <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Next photo">&#10095;</button>
+        </div>
+
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         7. BEST WISHES + SEND BEST WISHES POP-UP MODAL
+         =================================================== -->
+    <section class="section-wrap reveal" id="wishes">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker" lang="bn">আশীর্বাদ ও শুভেচ্ছা · Ashirwad</span>
+          <h2 class="section-title">Best Wishes</h2>
+          <p class="section-lead">Send your blessings for Sumangal &amp; Taniya — approved notes appear below.</p>
+        </div>
+
+        <div class="wishes-wall-actions">
+          <button type="button" class="cta-btn cta-btn--gold" id="openWishModalBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Send Best Wishes</span>
+          </button>
+        </div>
+
+        <div class="approved-wishes-grid" id="approvedWishesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pop-Up Modal for Sending Best Wishes -->
+    <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle" hidden>
+      <div class="lightbox-backdrop" id="wishModalBackdrop"></div>
+      <div class="wish-modal-panel">
+        <header class="lightbox-header">
+          <div>
+            <h3 class="column-title" id="wishModalTitle">Send Your Best Wishes</h3>
+            <span class="privacy-badge">Moderated · Shown After Approval</span>
+          </div>
+          <button type="button" class="lightbox-close" id="closeWishModalBtn" aria-label="Close modal">&times;</button>
+        </header>
+
+        <form class="wish-form" id="wishForm" novalidate>
+          <div class="form-row">
+            <label class="field">
+              <span>Your Name</span>
+              <input type="text" id="wishName" name="name" placeholder="e.g., Anirban &amp; Family" maxlength="60" required />
+            </label>
+
+            <label class="field">
+              <span>Relation or City <em class="optional">(optional)</em></span>
+              <input type="text" id="wishRelation" name="relation" placeholder="e.g., Kolkata · Childhood Friend" maxlength="60" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Your Email <em class="optional">(optional, for a reply)</em></span>
+            <input type="email" id="wishEmail" name="email" placeholder="you@example.com" maxlength="100" />
+          </label>
+
+          <label class="field">
+            <span>Your Best Wishes for Sumangal &amp; Taniya</span>
+            <textarea id="wishMessage" name="message" rows="4" placeholder="May your lives be filled with joy, music, and endless warmth..." maxlength="500" required></textarea>
+          </label>
+
+          <input type="text" id="wishWebsite" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+
+          <!-- Google reCAPTCHA v2 Widget -->
+          <div class="recaptcha-wrap" id="recaptchaWrap">
+            <div id="recaptchaWidget" class="recaptcha-widget"></div>
+            <p class="recaptcha-note" id="recaptchaNote"></p>
+          </div>
+
+          <div class="wish-actions">
+            <button type="submit" class="cta-btn cta-btn--gold wish-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Send for Approval</span>
+            </button>
+            <a href="#" id="mailtoFallbackBtn" class="cta-btn cta-btn--outline mailto-fallback" hidden>Send via Email App</a>
+          </div>
+
+          <p class="form-feedback" id="wishFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         8. COMPACT MINI-GAME STRIP (Just Above Footer)
+         =================================================== -->
+    <section class="game-strip-section reveal" id="game" aria-label="Wedding mini-game strip">
+      <div class="section-inner">
+        <div class="game-strip-card" id="gameStripCard">
+          <div class="game-strip-bar">
+            <div class="game-strip-info">
+              <div class="strip-emblem" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="stripGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f8df8c" />
+                      <stop offset="50%" stop-color="#d59c35" />
+                      <stop offset="100%" stop-color="#9e6a1b" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="28" cy="28" r="24" fill="rgba(255, 248, 232, 0.65)" stroke="url(#stripGoldGrad)" stroke-width="1.3" />
+                  <g class="strip-float-b">
+                    <circle cx="28" cy="17" r="5" fill="none" stroke="url(#stripGoldGrad)" stroke-width="2" />
+                    <polygon points="28,9 30.8,12.5 28,14.2 25.2,12.5" fill="#fff9e2" stroke="#c78b2a" stroke-width="0.7" />
+                  </g>
+                  <ellipse cx="28" cy="38" rx="15" ry="4.2" fill="url(#stripGoldGrad)" />
+                  <ellipse cx="28" cy="36.8" rx="12.2" ry="2.4" fill="#fff4f7" stroke="#e5bd6b" stroke-width="0.8" />
+                </svg>
+              </div>
+
+              <div class="game-strip-copy">
+                <h2 class="game-strip-title">Catch the Blessings</h2>
+                <p class="game-strip-sub">25s mini-game · Team Sumangal vs Team Taniya</p>
+              </div>
+            </div>
+
+            <div class="game-strip-actions">
+              <div class="game-stat-pill game-strip-best-pill">
+                <span class="game-stat-label">Best</span>
+                <strong class="game-stat-val" id="gameStripBest">0</strong>
+                <span class="game-strip-holder" id="gameStripHolder" hidden></span>
+              </div>
+              <button
+                type="button"
+                class="cta-btn cta-btn--gold game-strip-toggle"
+                id="openGameModalBtn"
+              >
+                <span>Play Mini-Game</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pop-Up Modal for Wedding Mini-Game -->
+    <div class="wish-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle" hidden>
+      <div class="lightbox-backdrop" id="gameModalBackdrop"></div>
+      <div class="game-modal-panel">
+        <header class="lightbox-header">
+          <h3 class="lightbox-title" id="gameModalTitle">Catch the Blessings</h3>
+          <button type="button" class="lightbox-close" id="closeGameModalBtn" aria-label="Close mini-game">&times;</button>
+        </header>
+
+        <div class="game-hud">
+          <div class="game-hud-left">
+            <div class="team-toggle" role="group" aria-label="Choose your wedding team">
+              <button type="button" class="team-btn is-active" id="teamGroomBtn" data-team="groom">Team Sumangal</button>
+              <button type="button" class="team-btn" id="teamBrideBtn" data-team="bride">Team Taniya</button>
+            </div>
+            <input
+              type="text"
+              class="game-player-input"
+              id="gamePlayerName"
+              placeholder="Your name (optional)"
+              maxlength="24"
+              aria-label="Player name for best scores"
+            />
+          </div>
+
+          <div class="game-stats">
+            <div class="game-stat-pill">
+              <span class="game-stat-label">Score</span>
+              <strong class="game-stat-val" id="gameScore">0</strong>
+            </div>
+            <div class="game-stat-pill">
+              <span class="game-stat-label">Time</span>
+              <strong class="game-stat-val" id="gameTimer">25s</strong>
+            </div>
+            <div class="game-stat-pill">
+              <span class="game-stat-label">Best</span>
+              <strong class="game-stat-val" id="gameBest">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-stage-wrap">
+          <canvas id="weddingGameCanvas" class="wedding-game-canvas" aria-label="Boron Dala wedding mini-game canvas"></canvas>
+
+          <div class="game-overlay" id="gameOverlay">
+            <div class="game-overlay-box">
+              <span class="game-overlay-kicker" id="gameOverlayKicker">25s Round</span>
+              <h3 class="game-overlay-title" id="gameOverlayTitle">Ready to Play?</h3>
+              <p class="game-overlay-desc" id="gameOverlayDesc">Catch Marigolds (+10), Shiuli (+15), Paan (+15) &amp; Golden Ring (+50) · Dodge Mirchi (-10) · Move via Mouse, Touch, or Arrows</p>
+              <p class="game-final-stats" id="gameFinalStats" hidden></p>
+              <button type="button" class="cta-btn cta-btn--gold" id="startGameBtn">Start Round</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-scores-panel" aria-label="Saved best scores">
+          <span class="game-scores-heading">Best Scores</span>
+          <div class="game-scores-list" id="gameTopScores">
+            <span class="game-scores-empty">Play a round to save the first high score.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================
+       AUTHENTIC BENGALI WEDDING FOOTER (Chadnatola + Info + Privacy Policy)
+       =================================================== -->
+  <footer class="wedding-footer" aria-label="Bengali wedding celebration footer">
+    <div class="footer-scene">
+      <svg class="wedding-skyline" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="palaceGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e5bd6b" stop-opacity="0.78" />
+            <stop offset="50%" stop-color="#c9933b" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#9e6d21" stop-opacity="0.8" />
+          </linearGradient>
+          <linearGradient id="chalaFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6ccd6" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#eab2c0" stop-opacity="0.88" />
+          </linearGradient>
+          <linearGradient id="bananaLeaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9cb57d" />
+            <stop offset="100%" stop-color="#6e8b52" />
+          </linearGradient>
+          <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff8d6" />
+            <stop offset="55%" stop-color="#ffd166" />
+            <stop offset="100%" stop-color="#f07c2b" />
+          </linearGradient>
+          <radialGradient id="diyaHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe599" stop-opacity="0.75" />
+            <stop offset="60%" stop-color="#f7b267" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#f7b267" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Bengali Curved Chala Roof Silhouettes (Left & Right) -->
+        <g opacity="0.58">
+          <path d="M20 185 V125 C65 108 135 108 180 125 V185 Z" fill="url(#chalaFill)" stroke="url(#palaceGold)" stroke-width="1.4" />
+          <path d="M12 128 C70 102 130 102 188 128" stroke="url(#palaceGold)" stroke-width="2" fill="none" />
+          <path d="M1260 185 V125 C1305 108 1375 108 1420 125 V185 Z" fill="url(#chalaFill)" stroke="url(#palaceGold)" stroke-width="1.4" />
+          <path d="M1252 128 C1310 102 1370 102 1428 128" stroke="url(#palaceGold)" stroke-width="2" fill="none" />
+        </g>
+
+        <!-- Swaying Shiuli & Marigold Garland -->
+        <g class="garland-sway">
+          <path d="M0 100 Q180 140 360 100 Q540 138 720 92 Q900 138 1080 100 Q1260 140 1440 100" stroke="url(#palaceGold)" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
+          <g fill="#e59838" opacity="0.9">
+            <circle cx="90" cy="117" r="5" /><circle cx="180" cy="120" r="6" /><circle cx="270" cy="117" r="5" />
+            <circle cx="450" cy="116" r="5" /><circle cx="540" cy="118" r="6" /><circle cx="630" cy="112" r="5" />
+            <circle cx="810" cy="112" r="5" /><circle cx="900" cy="118" r="6" /><circle cx="990" cy="116" r="5" />
+            <circle cx="1170" cy="117" r="5" /><circle cx="1260" cy="120" r="6" /><circle cx="1350" cy="117" r="5" />
+          </g>
+          <!-- White Shiuli blossoms with orange stems -->
+          <g fill="#fffaf0" opacity="0.95">
+            <circle cx="180" cy="130" r="3" /><circle cx="540" cy="128" r="3" />
+            <circle cx="900" cy="128" r="3" /><circle cx="1260" cy="130" r="3" />
+          </g>
+        </g>
+
+        <!-- Centerpiece Bengali Chadnatola (Kola-Gach Pillars + Banana Leaves + Mangal Ghat + Topor) -->
+        <g class="chadnatola-center">
+          <!-- Canopy with scalloped Bengali Chala curve -->
+          <path d="M622 90 Q720 64 818 90 L806 102 H634 Z" fill="url(#chalaFill)" stroke="url(#palaceGold)" stroke-width="1.8" />
+          <!-- Topor Crest on Canopy -->
+          <path d="M720 50 L712 72 H728 Z" fill="#fffaf0" stroke="url(#palaceGold)" stroke-width="1.5" />
+          <circle cx="720" cy="48" r="2.8" fill="url(#palaceGold)" />
+
+          <!-- Bamboo / Banana Trunk Pillars (Kola-Gach) -->
+          <rect x="644" y="102" width="11" height="84" rx="3" fill="url(#bananaLeaf)" opacity="0.86" />
+          <rect x="785" y="102" width="11" height="84" rx="3" fill="url(#bananaLeaf)" opacity="0.86" />
+
+          <!-- Broad Arching Banana Leaves (Kola Pata) -->
+          <path d="M648 106 C622 96 606 104 602 120 C620 116 636 114 648 106 Z" fill="url(#bananaLeaf)" opacity="0.88" />
+          <path d="M652 106 C666 94 684 96 694 108 C678 112 664 112 652 106 Z" fill="url(#bananaLeaf)" opacity="0.82" />
+          <path d="M792 106 C818 96 834 104 838 120 C820 116 804 114 792 106 Z" fill="url(#bananaLeaf)" opacity="0.88" />
+          <path d="M788 106 C774 94 756 96 746 108 C762 112 776 112 788 106 Z" fill="url(#bananaLeaf)" opacity="0.82" />
+
+          <!-- Hanging Rojonigondha / Jasmine Garland inside Chadnatola -->
+          <g class="bell-sway">
+            <path d="M674 102 Q720 124 766 102" stroke="#fffaf0" stroke-width="2.5" stroke-dasharray="3 4" fill="none" />
+          </g>
+
+          <!-- Center Mangal Ghat (Earthen Kalash + Mango Leaves + Coconut) -->
+          <g transform="translate(720, 152)">
+            <!-- Mango leaves fan -->
+            <path d="M-12 2 C-16 -8 -8 -14 -2 -4" fill="#779659" />
+            <path d="M12 2 C16 -8 8 -14 2 -4" fill="#779659" />
+            <path d="M-5 0 C-6 -12 6 -12 5 0" fill="#89a86b" />
+            <!-- Green Coconut (Daab) -->
+            <ellipse cx="0" cy="-2" rx="6.5" ry="7.5" fill="#7e9e5c" />
+            <!-- Earthen Ghat Pot with Sindoor Swastika dot -->
+            <path d="M-9 4 C-13 10 -12 22 0 24 C12 22 13 10 9 4 Z" fill="#c9794c" stroke="url(#palaceGold)" stroke-width="1.2" />
+            <circle cx="0" cy="14" r="2" fill="#d6384f" />
+          </g>
+        </g>
+
+        <!-- Bengali Shankha (Conch Shell) Emblems + Flickering Clay Pradips -->
+        <g class="diya diya--1">
+          <circle cx="465" cy="166" r="24" fill="url(#diyaHalo)" class="diya-glow" />
+          <path d="M465 151 C469 158 470 164 465 168 C460 164 461 158 465 151 Z" fill="url(#flameGrad)" class="diya-flame" />
+          <path d="M450 170 H480 C477 178 471 181 465 181 C459 181 453 178 450 170 Z" fill="url(#palaceGold)" />
+        </g>
+        <g class="diya diya--2">
+          <circle cx="570" cy="168" r="22" fill="url(#diyaHalo)" class="diya-glow" />
+          <path d="M570 154 C574 161 575 166 570 170 C565 166 566 161 570 154 Z" fill="url(#flameGrad)" class="diya-flame" />
+          <path d="M556 172 H584 C581 179 576 182 570 182 C564 182 559 179 556 172 Z" fill="url(#palaceGold)" />
+        </g>
+        <g class="diya diya--3">
+          <circle cx="870" cy="168" r="22" fill="url(#diyaHalo)" class="diya-glow" />
+          <path d="M870 154 C874 161 875 166 870 170 C865 166 866 161 870 154 Z" fill="url(#flameGrad)" class="diya-flame" />
+          <path d="M856 172 H884 C881 179 876 182 870 182 C864 182 859 179 856 172 Z" fill="url(#palaceGold)" />
+        </g>
+        <g class="diya diya--4">
+          <circle cx="975" cy="166" r="24" fill="url(#diyaHalo)" class="diya-glow" />
+          <path d="M975 151 C979 158 980 164 975 168 C970 164 971 158 975 151 Z" fill="url(#flameGrad)" class="diya-flame" />
+          <path d="M960 170 H990 C987 178 981 181 975 181 C969 181 963 178 960 170 Z" fill="url(#palaceGold)" />
+        </g>
+
+        <!-- Shankha (Conch) & Alpona Lotus Motifs -->
+        <g opacity="0.88" fill="#fffaf0" stroke="url(#palaceGold)" stroke-width="1.2">
+          <ellipse cx="320" cy="176" rx="14" ry="8" transform="rotate(-12 320 176)" />
+          <ellipse cx="1120" cy="176" rx="14" ry="8" transform="rotate(12 1120 176)" />
+        </g>
+
+        <!-- Ground Border -->
+        <rect x="0" y="186" width="1440" height="24" class="footer-ground-strip" fill="#f7d6dc" opacity="0.86" />
+        <line x1="0" y1="186" x2="1440" y2="186" stroke="url(#palaceGold)" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <!-- Structured Editorial Footer Band -->
+    <div class="footer-content-band">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">#SumokiTani</div>
+          <p class="footer-blurb">Sumangal &amp; Taniya · Kolkata, West Bengal<br />26 – 31 January 2027</p>
+        </div>
+
+        <nav class="footer-col footer-links" aria-label="Footer navigation">
+          <span class="footer-col-title">Celebration</span>
+          <a href="#countdown">Countdown</a>
+          <a href="#couple-showcase">Our Wedding Teaser</a>
+          <a href="#couple">Family</a>
+          <a href="#events">Wedding Celebrations</a>
+          <a href="#gallery">Moments Together</a>
+          <a href="#wishes">Best Wishes</a>
+        </nav>
+
+        <div class="footer-col footer-links">
+          <span class="footer-col-title">Guest Info</span>
+          <button type="button" class="footer-link-btn" data-info-modal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-info-modal="etiquette">Guest Guidelines</button>
+          <button type="button" class="footer-link-btn" id="footerWishTrigger">Send Best Wishes</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>With Love &amp; Blessings &bull; Sumangal &amp; Taniya</span>
+        <span>#SumokiTani &middot; Kolkata</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy & Guest Guidelines Modal -->
+  <div class="wish-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+    <div class="lightbox-backdrop" id="infoModalBackdrop"></div>
+    <div class="wish-modal-panel">
+      <header class="lightbox-header">
+        <h3 class="column-title" id="infoModalTitle">Privacy Policy</h3>
+        <button type="button" class="lightbox-close" id="closeInfoModalBtn" aria-label="Close modal">&times;</button>
+      </header>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
   </div>
 
+  <!-- Custom Golden Cursor (Desktop fine-pointer only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
   <audio id="weddingAudio" src="./assets/wedding-song.mp3" loop preload="auto" playsinline></audio>
-  <script src="./script.js"></script>
+  <script src="./main.js"></script>
 </body>
 </html>
