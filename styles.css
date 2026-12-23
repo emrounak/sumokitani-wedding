@@ -891,47 +891,28 @@ body.is-locked {
 
 .scratch-card-box {
   position: relative;
-  width: min(460px, 100%);
-  height: 88px;
-  border-radius: 16px;
+  width: 100%;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1.5px solid rgba(198, 148, 62, 0.55);
-  background: linear-gradient(135deg, rgba(255, 250, 244, 0.96), rgba(253, 229, 237, 0.9));
-  box-shadow: 0 8px 22px rgba(132, 67, 88, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(198, 148, 62, 0.52);
+  background: linear-gradient(135deg, rgba(255, 250, 244, 0.72), rgba(253, 229, 237, 0.55));
+  box-shadow: 0 8px 22px rgba(132, 67, 88, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  padding: clamp(8px, 1.5vw, 12px);
   user-select: none;
 }
 
-.scratch-underlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 8px 14px;
-  text-align: center;
+.countdown-underlay {
+  transition: filter 0.45s ease, opacity 0.45s ease;
 }
 
-.scratch-underlay-kicker {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #9e6b1d;
-  font-weight: 600;
+.scratch-card-box:not(.is-revealed) .countdown-underlay {
+  filter: blur(2px);
+  opacity: 0.92;
 }
 
-.scratch-underlay-date {
-  font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(0.86rem, 2.2vw, 1.04rem);
-  color: #6a3d10;
-  letter-spacing: 0.04em;
-}
-
-.scratch-underlay-venue {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.92rem;
-  color: var(--text-plum);
+.scratch-card-box.is-revealed .countdown-underlay {
+  filter: blur(0px);
+  opacity: 1;
 }
 
 .scratch-canvas {
@@ -1068,13 +1049,35 @@ body.is-locked {
 }
 
 .curtain-paan {
-  width: clamp(78px, 13vw, 118px);
+  width: clamp(138px, 23vw, 230px);
   height: auto;
-  filter: drop-shadow(0 8px 18px rgba(68, 22, 38, 0.24));
+  filter: drop-shadow(0 10px 22px rgba(48, 18, 28, 0.28));
+  transition: transform 0.6s ease;
 }
 
-.curtain-paan--left { margin-right: -8px; }
-.curtain-paan--right { margin-left: -8px; }
+.curtain-paan--left {
+  margin-right: clamp(22px, 6vw, 72px);
+  transform: rotate(-10deg) translateY(-6px);
+}
+
+.curtain-paan--right {
+  margin-left: clamp(22px, 6vw, 72px);
+  transform: rotate(10deg) translateY(-6px);
+}
+
+@media (max-width: 620px) {
+  .curtain-paan {
+    width: clamp(128px, 34vw, 165px);
+  }
+  .curtain-paan--left {
+    margin-right: 6px;
+    transform: rotate(-12deg) translateY(-74px);
+  }
+  .curtain-paan--right {
+    margin-left: 6px;
+    transform: rotate(12deg) translateY(-74px);
+  }
+}
 
 .family-reveal-stage.is-parted .shubho-curtain--left {
   transform: translateX(-105%) rotate(-2deg);
@@ -1095,8 +1098,8 @@ body.is-locked {
   appearance: none;
   border: 1.5px solid rgba(229, 189, 107, 0.82);
   border-radius: 999px;
-  padding: 14px 28px;
-  min-width: min(260px, 84%);
+  padding: 11px 22px;
+  min-width: min(216px, 72%);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -215,35 +215,30 @@
         </div>
 
         <div class="glass-card countdown-card countdown-card--wide">
-          <div class="countdown-grid" role="timer" aria-live="polite">
-            <div class="time-cell">
-              <span class="time-value" id="cdDays">00</span>
-              <span class="time-unit">Days</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-value" id="cdHours">00</span>
-              <span class="time-unit">Hours</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-value" id="cdMins">00</span>
-              <span class="time-unit">Minutes</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-value" id="cdSecs">00</span>
-              <span class="time-unit">Seconds</span>
-            </div>
-          </div>
           <div class="scratch-wrap">
-            <div class="scratch-card-box" id="dateScratchBox">
-              <div class="scratch-underlay" aria-live="polite">
-                <span class="scratch-underlay-kicker" lang="bn">শুভ লগ্ন · Auspicious Day</span>
-                <strong class="scratch-underlay-date">29 January 2027 · 06:00 PM IST</strong>
-                <span class="scratch-underlay-venue">Newtown, Kolkata · West Bengal</span>
+            <div class="scratch-card-box scratch-card-box--countdown" id="dateScratchBox">
+              <div class="countdown-grid countdown-underlay" role="timer" aria-live="polite">
+                <div class="time-cell">
+                  <span class="time-value" id="cdDays">00</span>
+                  <span class="time-unit">Days</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-value" id="cdHours">00</span>
+                  <span class="time-unit">Hours</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-value" id="cdMins">00</span>
+                  <span class="time-unit">Minutes</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-value" id="cdSecs">00</span>
+                  <span class="time-unit">Seconds</span>
+                </div>
               </div>
               <canvas
                 id="dateScratchCanvas"
                 class="scratch-canvas"
-                aria-label="Scratch the gold foil to reveal wedding date and venue"
+                aria-label="Scratch the gold foil to reveal the wedding countdown"
               ></canvas>
             </div>
             <div class="scratch-controls">

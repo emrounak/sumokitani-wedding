@@ -169,10 +169,10 @@
       { src: "./assets/gallery/DSC03680.jpg", label: "Sumangal & Taniya" }
     ],
 
-    // Approved Best Wishes displayed on the wall (plus optional Cloudflare Worker API endpoints)
-    approvedWishesEndpoint: "", // e.g. "/api/wishes" (GET returns approved wishes from Cloudflare D1)
-    submitWishEndpoint: "",     // e.g. "/api/wishes" (POST verifies reCAPTCHA, saves pending wish, emails you)
-    wishesRecipientEmail: "",   // Fallback mailto address if no backend endpoint is configured
+    // Approved Best Wishes displayed on the wall + Cloudflare Pages Function (/api/wishes)
+    approvedWishesEndpoint: "/api/wishes",
+    submitWishEndpoint: "/api/wishes",
+    wishesRecipientEmail: "",   // Optional fallback mailto address when /api/wishes secrets are not configured yet
     // Official Google reCAPTCHA v2 test key (shows 'for testing purposes only' until replaced with your live Site Key)
     recaptchaSiteKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
     approvedWishes: [
@@ -546,7 +546,7 @@
         sCtx.lineTo(x + scratchH, scratchH);
         sCtx.stroke();
       }
-      for (let i = 0; i < 65; i++) {
+      for (let i = 0; i < 85; i++) {
         sCtx.fillStyle = i % 2 === 0 ? "rgba(255, 250, 226, 0.35)" : "rgba(120, 74, 12, 0.16)";
         sCtx.beginPath();
         sCtx.arc(Math.random() * scratchW, Math.random() * scratchH, 0.8 + Math.random() * 1.2, 0, Math.PI * 2);
@@ -554,10 +554,13 @@
       }
 
       sCtx.fillStyle = "#5c3409";
-      sCtx.font = '600 13px Poppins, "Plus Jakarta Sans", sans-serif';
+      sCtx.font = '600 14px Poppins, "Plus Jakarta Sans", sans-serif';
       sCtx.textAlign = "center";
       sCtx.textBaseline = "middle";
-      sCtx.fillText("Scratch Foil to Reveal Date & Venue", scratchW / 2, scratchH / 2);
+      sCtx.fillText("Scratch Gold Foil to Reveal Countdown", scratchW / 2, scratchH / 2 - 10);
+      sCtx.font = '500 12px "Cormorant Garamond", Georgia, serif';
+      sCtx.fillStyle = "rgba(92, 52, 9, 0.82)";
+      sCtx.fillText("Rub gently to uncover Days · Hours · Minutes · Seconds", scratchW / 2, scratchH / 2 + 12);
     }
 
     function setScratchRevealed(state) {
@@ -592,7 +595,7 @@
       sCtx.globalCompositeOperation = "destination-out";
       sCtx.lineCap = "round";
       sCtx.lineJoin = "round";
-      sCtx.lineWidth = 28;
+      sCtx.lineWidth = 36;
       sCtx.beginPath();
       if (lastPos) {
         sCtx.moveTo(lastPos.x, lastPos.y);
@@ -965,13 +968,13 @@
 
   async function loadApprovedWishes() {
     renderApprovedWishes(WEDDING_CONFIG.approvedWishes);
-    if (!WEDDING_CONFIG.approvedWishesEndpoint) return;
+    if (!WEDDING_CONFIG.approvedWishesEndpoint || window.location.port === "4174") return;
     try {
       const res = await fetch(WEDDING_CONFIG.approvedWishesEndpoint, { headers: { Accept: "application/json" } });
       if (!res.ok) return;
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
-        renderApprovedWishes(data);
+        renderApprovedWishes([...data, ...WEDDING_CONFIG.approvedWishes]);
       }
     } catch {
       // Keep fallback approved wishes
