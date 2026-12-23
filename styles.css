@@ -289,32 +289,6 @@ body.is-locked {
   box-shadow: 0 0 8px rgba(212, 162, 67, 0.6);
 }
 
-.header-nav {
-  display: none;
-  align-items: center;
-  gap: 22px;
-}
-
-.header-nav a {
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-plum);
-  transition: color 0.2s ease;
-}
-
-.header-nav a:hover {
-  color: #9e6b1d;
-}
-
-@media (min-width: 820px) {
-  .header-nav {
-    display: inline-flex;
-  }
-}
-
 .audio-bar {
   display: inline-flex;
   align-items: center;
@@ -1974,7 +1948,6 @@ body.is-locked {
 }
 
 [data-theme="dark"] .brand-tag,
-[data-theme="dark"] .header-nav a:hover,
 [data-theme="dark"] .bengali-blessing,
 [data-theme="dark"] .section-kicker,
 [data-theme="dark"] .couple-role,
@@ -1982,10 +1955,6 @@ body.is-locked {
 [data-theme="dark"] .approved-wish-author,
 [data-theme="dark"] .footer-col-title {
   color: #efc96d;
-}
-
-[data-theme="dark"] .header-nav a {
-  color: #edd5de;
 }
 
 [data-theme="dark"] .theme-toggle-btn,
