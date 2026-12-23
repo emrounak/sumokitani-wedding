@@ -500,6 +500,177 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
+  /* 3B. Gold-Foil Scratch Card (Countdown Section) */
+  const dateScratchBox = document.getElementById("dateScratchBox");
+  const dateScratchCanvas = document.getElementById("dateScratchCanvas");
+  const scratchQuickRevealBtn = document.getElementById("scratchQuickRevealBtn");
+  const scratchResetBtn = document.getElementById("scratchResetBtn");
+
+  if (dateScratchBox && dateScratchCanvas && dateScratchCanvas.getContext) {
+    const sCtx = dateScratchCanvas.getContext("2d", { willReadFrequently: true });
+    let scratchW = 0;
+    let scratchH = 0;
+    let scratchDpr = 1;
+    let scratching = false;
+    let revealed = false;
+    let lastPos = null;
+    let strokeCount = 0;
+
+    function paintGoldFoil() {
+      const rect = dateScratchBox.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      scratchDpr = Math.min(window.devicePixelRatio || 1, 2);
+      scratchW = rect.width;
+      scratchH = rect.height;
+      dateScratchCanvas.width = Math.round(scratchW * scratchDpr);
+      dateScratchCanvas.height = Math.round(scratchH * scratchDpr);
+
+      sCtx.setTransform(scratchDpr, 0, 0, scratchDpr, 0, 0);
+      sCtx.globalCompositeOperation = "source-over";
+
+      const foilGrad = sCtx.createLinearGradient(0, 0, scratchW, scratchH);
+      foilGrad.addColorStop(0, "#b6791b");
+      foilGrad.addColorStop(0.26, "#e6be63");
+      foilGrad.addColorStop(0.5, "#f8e296");
+      foilGrad.addColorStop(0.74, "#cfa03d");
+      foilGrad.addColorStop(1, "#9a6315");
+      sCtx.fillStyle = foilGrad;
+      sCtx.fillRect(0, 0, scratchW, scratchH);
+
+      // Subtle brushed foil shimmer & speckle
+      sCtx.strokeStyle = "rgba(255, 250, 224, 0.2)";
+      sCtx.lineWidth = 1;
+      for (let x = -scratchH; x < scratchW + scratchH; x += 12) {
+        sCtx.beginPath();
+        sCtx.moveTo(x, 0);
+        sCtx.lineTo(x + scratchH, scratchH);
+        sCtx.stroke();
+      }
+      for (let i = 0; i < 65; i++) {
+        sCtx.fillStyle = i % 2 === 0 ? "rgba(255, 250, 226, 0.35)" : "rgba(120, 74, 12, 0.16)";
+        sCtx.beginPath();
+        sCtx.arc(Math.random() * scratchW, Math.random() * scratchH, 0.8 + Math.random() * 1.2, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      sCtx.fillStyle = "#5c3409";
+      sCtx.font = '600 13px Poppins, "Plus Jakarta Sans", sans-serif';
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("Scratch Foil to Reveal Date & Venue", scratchW / 2, scratchH / 2);
+    }
+
+    function setScratchRevealed(state) {
+      revealed = state;
+      dateScratchBox.classList.toggle("is-revealed", state);
+      if (scratchQuickRevealBtn) scratchQuickRevealBtn.hidden = state;
+      if (scratchResetBtn) scratchResetBtn.hidden = !state;
+    }
+
+    function checkClearedRatio() {
+      if (revealed || !dateScratchCanvas.width || !dateScratchCanvas.height) return;
+      const pixels = sCtx.getImageData(0, 0, dateScratchCanvas.width, dateScratchCanvas.height).data;
+      let cleared = 0;
+      let sampled = 0;
+      for (let i = 3; i < pixels.length; i += 32) {
+        sampled++;
+        if (pixels[i] < 40) cleared++;
+      }
+      if (sampled && cleared / sampled >= 0.4) {
+        setScratchRevealed(true);
+      }
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (revealed) return;
+      const rect = dateScratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      sCtx.save();
+      sCtx.setTransform(scratchDpr, 0, 0, scratchDpr, 0, 0);
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.lineCap = "round";
+      sCtx.lineJoin = "round";
+      sCtx.lineWidth = 28;
+      sCtx.beginPath();
+      if (lastPos) {
+        sCtx.moveTo(lastPos.x, lastPos.y);
+        sCtx.lineTo(x, y);
+      } else {
+        sCtx.moveTo(x - 0.1, y);
+        sCtx.lineTo(x + 0.1, y);
+      }
+      sCtx.stroke();
+      sCtx.restore();
+
+      lastPos = { x, y };
+      strokeCount++;
+      if (strokeCount % 6 === 0) checkClearedRatio();
+    }
+
+    dateScratchCanvas.addEventListener("pointerdown", (e) => {
+      scratching = true;
+      lastPos = null;
+      if (dateScratchCanvas.setPointerCapture) {
+        try { dateScratchCanvas.setPointerCapture(e.pointerId); } catch {}
+      }
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    dateScratchCanvas.addEventListener("pointermove", (e) => {
+      if (scratching) scratchAt(e.clientX, e.clientY);
+    });
+
+    function stopScratch() {
+      if (!scratching) return;
+      scratching = false;
+      lastPos = null;
+      checkClearedRatio();
+    }
+
+    window.addEventListener("pointerup", stopScratch);
+    window.addEventListener("pointercancel", stopScratch);
+
+    if (scratchQuickRevealBtn) {
+      scratchQuickRevealBtn.addEventListener("click", () => setScratchRevealed(true));
+    }
+
+    if (scratchResetBtn) {
+      scratchResetBtn.addEventListener("click", () => {
+        setScratchRevealed(false);
+        strokeCount = 0;
+        paintGoldFoil();
+      });
+    }
+
+    paintGoldFoil();
+    window.addEventListener("resize", () => {
+      if (!revealed) paintGoldFoil();
+    });
+  }
+
+  /* 3C. Shubho Drishti Paan-Leaf Curtain Reveal (Family Section) */
+  const familyRevealStage = document.getElementById("familyRevealStage");
+  const partCurtainBtn = document.getElementById("partCurtainBtn");
+  const curtainResetWrap = document.getElementById("curtainResetWrap");
+  const resetCurtainBtn = document.getElementById("resetCurtainBtn");
+
+  function setFamilyCurtainParted(parted) {
+    if (!familyRevealStage || !partCurtainBtn) return;
+    familyRevealStage.classList.toggle("is-parted", parted);
+    partCurtainBtn.setAttribute("aria-expanded", String(parted));
+    if (curtainResetWrap) curtainResetWrap.hidden = !parted;
+  }
+
+  if (partCurtainBtn) {
+    partCurtainBtn.addEventListener("click", () => setFamilyCurtainParted(true));
+  }
+
+  if (resetCurtainBtn) {
+    resetCurtainBtn.addEventListener("click", () => setFamilyCurtainParted(false));
+  }
+
   // Scroll-driven growth & shrinkage on #scrollZoomCard (Video Stage)
   const scrollZoomSection = document.getElementById("couple-showcase");
   const scrollZoomCard = document.getElementById("scrollZoomCard");

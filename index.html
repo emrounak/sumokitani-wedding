@@ -233,6 +233,24 @@
               <span class="time-unit">Seconds</span>
             </div>
           </div>
+          <div class="scratch-wrap">
+            <div class="scratch-card-box" id="dateScratchBox">
+              <div class="scratch-underlay" aria-live="polite">
+                <span class="scratch-underlay-kicker" lang="bn">শুভ লগ্ন · Auspicious Day</span>
+                <strong class="scratch-underlay-date">29 January 2027 · 06:00 PM IST</strong>
+                <span class="scratch-underlay-venue">Newtown, Kolkata · West Bengal</span>
+              </div>
+              <canvas
+                id="dateScratchCanvas"
+                class="scratch-canvas"
+                aria-label="Scratch the gold foil to reveal wedding date and venue"
+              ></canvas>
+            </div>
+            <div class="scratch-controls">
+              <button type="button" class="scratch-link-btn" id="scratchQuickRevealBtn">Tap to Reveal</button>
+              <button type="button" class="scratch-link-btn" id="scratchResetBtn" hidden>Reset Foil</button>
+            </div>
+          </div>
           <p class="card-footnote" id="countdownFootnote">Kolkata, West Bengal</p>
         </div>
       </div>
@@ -278,7 +296,59 @@
           <h2 class="section-title">Sumangal &amp; Taniya</h2>
         </div>
 
-        <div class="couple-bio-grid" id="coupleBioGrid"></div>
+        <div class="family-reveal-stage" id="familyRevealStage">
+          <div class="couple-bio-grid" id="coupleBioGrid"></div>
+
+          <div class="shubho-curtain shubho-curtain--left" aria-hidden="true">
+            <div class="curtain-zari-border"></div>
+            <svg class="curtain-paan curtain-paan--left" viewBox="0 0 120 140" fill="none">
+              <path d="M98 18 C52 10 18 46 22 86 C26 116 58 130 98 122 C84 94 84 48 98 18 Z" fill="url(#paanLeafL)" stroke="#e5bd6b" stroke-width="1.6" />
+              <path d="M94 24 C74 52 72 86 94 118" stroke="#f5d98c" stroke-width="1.1" opacity="0.7" />
+              <circle cx="52" cy="54" r="2.2" fill="#fff7df" opacity="0.75" />
+              <circle cx="44" cy="74" r="2" fill="#fff7df" opacity="0.65" />
+              <circle cx="54" cy="94" r="2.2" fill="#fff7df" opacity="0.75" />
+              <defs>
+                <linearGradient id="paanLeafL" x1="20" y1="15" x2="100" y2="125" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5d8b46" />
+                  <stop offset="100%" stop-color="#355828" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="shubho-curtain shubho-curtain--right" aria-hidden="true">
+            <div class="curtain-zari-border curtain-zari-border--left"></div>
+            <svg class="curtain-paan curtain-paan--right" viewBox="0 0 120 140" fill="none">
+              <path d="M22 18 C68 10 102 46 98 86 C94 116 62 130 22 122 C36 94 36 48 22 18 Z" fill="url(#paanLeafR)" stroke="#e5bd6b" stroke-width="1.6" />
+              <path d="M26 24 C46 52 48 86 26 118" stroke="#f5d98c" stroke-width="1.1" opacity="0.7" />
+              <circle cx="68" cy="54" r="2.2" fill="#fff7df" opacity="0.75" />
+              <circle cx="76" cy="74" r="2" fill="#fff7df" opacity="0.65" />
+              <circle cx="66" cy="94" r="2.2" fill="#fff7df" opacity="0.75" />
+              <defs>
+                <linearGradient id="paanLeafR" x1="100" y1="15" x2="20" y2="125" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5d8b46" />
+                  <stop offset="100%" stop-color="#355828" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            class="curtain-trigger-btn"
+            id="partCurtainBtn"
+            aria-expanded="false"
+            aria-controls="coupleBioGrid"
+          >
+            <span class="curtain-trigger-kicker" lang="bn">শুভ দৃষ্টি</span>
+            <span class="curtain-trigger-title">Part the Paan Leaves</span>
+            <span class="curtain-trigger-sub">Tap to meet the Sil &amp; Majhi families</span>
+          </button>
+        </div>
+
+        <div class="curtain-reset-wrap" id="curtainResetWrap" hidden>
+          <button type="button" class="scratch-link-btn" id="resetCurtainBtn">Close Curtain</button>
+        </div>
       </div>
     </section>
 

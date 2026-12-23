@@ -877,6 +877,317 @@ body.is-locked {
   color: var(--text-muted);
 }
 
+/* =========================================
+   Gold-Foil Scratch Card (Countdown)
+   ========================================= */
+.scratch-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.scratch-card-box {
+  position: relative;
+  width: min(460px, 100%);
+  height: 88px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(198, 148, 62, 0.55);
+  background: linear-gradient(135deg, rgba(255, 250, 244, 0.96), rgba(253, 229, 237, 0.9));
+  box-shadow: 0 8px 22px rgba(132, 67, 88, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  user-select: none;
+}
+
+.scratch-underlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 14px;
+  text-align: center;
+}
+
+.scratch-underlay-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9e6b1d;
+  font-weight: 600;
+}
+
+.scratch-underlay-date {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(0.86rem, 2.2vw, 1.04rem);
+  color: #6a3d10;
+  letter-spacing: 0.04em;
+}
+
+.scratch-underlay-venue {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.92rem;
+  color: var(--text-plum);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.55s ease;
+}
+
+.scratch-card-box.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.scratch-link-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 10px;
+  font-family: "Poppins", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #8f5616;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.scratch-link-btn:hover {
+  color: #5c3409;
+}
+
+/* =========================================
+   Shubho Drishti Paan-Leaf Curtain (Family)
+   ========================================= */
+.family-reveal-stage {
+  position: relative;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 36px 36px 22px 22px;
+  overflow: hidden;
+  min-height: 290px;
+}
+
+.family-reveal-stage .couple-bio-grid {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.family-reveal-stage:not(.is-parted) .couple-bio-grid {
+  filter: blur(4px);
+  transform: scale(0.985);
+}
+
+.family-reveal-stage.is-parted .couple-bio-grid {
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.shubho-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.shubho-curtain--left {
+  left: 0;
+  justify-content: flex-end;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 16px,
+      rgba(90, 20, 44, 0.09) 34px
+    ),
+    linear-gradient(135deg, #f3bfd0 0%, #e49bb3 55%, #d67e9c 100%);
+  border-right: 1px solid rgba(198, 148, 62, 0.55);
+  box-shadow: inset -12px 0 28px rgba(102, 34, 58, 0.14);
+}
+
+.shubho-curtain--right {
+  right: 0;
+  justify-content: flex-start;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 20, 44, 0.09) 0px,
+      rgba(255, 255, 255, 0.06) 18px,
+      rgba(255, 255, 255, 0.06) 34px
+    ),
+    linear-gradient(225deg, #f3bfd0 0%, #e49bb3 55%, #d67e9c 100%);
+  border-left: 1px solid rgba(198, 148, 62, 0.55);
+  box-shadow: inset 12px 0 28px rgba(102, 34, 58, 0.14);
+}
+
+.curtain-zari-border {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 8px;
+  width: 3px;
+  background: repeating-linear-gradient(
+    180deg,
+    #f6da84 0px,
+    #c68d2c 8px,
+    transparent 8px,
+    transparent 12px
+  );
+  opacity: 0.72;
+}
+
+.curtain-zari-border--left {
+  right: auto;
+  left: 8px;
+}
+
+.curtain-paan {
+  width: clamp(78px, 13vw, 118px);
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(68, 22, 38, 0.24));
+}
+
+.curtain-paan--left { margin-right: -8px; }
+.curtain-paan--right { margin-left: -8px; }
+
+.family-reveal-stage.is-parted .shubho-curtain--left {
+  transform: translateX(-105%) rotate(-2deg);
+  opacity: 0;
+}
+
+.family-reveal-stage.is-parted .shubho-curtain--right {
+  transform: translateX(105%) rotate(2deg);
+  opacity: 0;
+}
+
+.curtain-trigger-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  appearance: none;
+  border: 1.5px solid rgba(229, 189, 107, 0.82);
+  border-radius: 999px;
+  padding: 14px 28px;
+  min-width: min(260px, 84%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 249, 251, 0.94);
+  box-shadow: 0 14px 34px rgba(88, 28, 48, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.4s ease;
+}
+
+.curtain-trigger-btn:hover {
+  transform: translate(-50%, -52%) scale(1.03);
+  box-shadow: 0 18px 40px rgba(88, 28, 48, 0.28);
+}
+
+.family-reveal-stage.is-parted .curtain-trigger-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.curtain-trigger-kicker {
+  font-family: "Noto Serif Bengali", Georgia, serif;
+  font-size: 0.82rem;
+  color: #9e6b1d;
+  font-weight: 600;
+}
+
+.curtain-trigger-title {
+  font-family: "Poppins", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6a3d10;
+  letter-spacing: 0.03em;
+}
+
+.curtain-trigger-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.curtain-reset-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+[data-theme="dark"] .scratch-card-box {
+  background: linear-gradient(135deg, rgba(46, 18, 32, 0.95), rgba(26, 9, 18, 0.95));
+  border-color: rgba(229, 189, 107, 0.5);
+}
+
+[data-theme="dark"] .scratch-underlay-kicker,
+[data-theme="dark"] .scratch-link-btn,
+[data-theme="dark"] .curtain-trigger-kicker {
+  color: #efc96d;
+}
+
+[data-theme="dark"] .scratch-underlay-date,
+[data-theme="dark"] .curtain-trigger-title {
+  color: #f6da84;
+}
+
+[data-theme="dark"] .shubho-curtain--left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 228, 178, 0.05) 0px,
+      rgba(255, 228, 178, 0.05) 16px,
+      rgba(10, 2, 6, 0.25) 34px
+    ),
+    linear-gradient(135deg, #4b1830 0%, #310e1f 58%, #220814 100%);
+}
+
+[data-theme="dark"] .shubho-curtain--right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(10, 2, 6, 0.25) 0px,
+      rgba(255, 228, 178, 0.05) 18px,
+      rgba(255, 228, 178, 0.05) 34px
+    ),
+    linear-gradient(225deg, #4b1830 0%, #310e1f 58%, #220814 100%);
+}
+
+[data-theme="dark"] .curtain-trigger-btn {
+  background: rgba(34, 13, 23, 0.95);
+  border-color: rgba(229, 189, 107, 0.65);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
 /* Scroll-Driven Expanding/Shrinking Couple Stage */
 .showcase-section {
   overflow: hidden;
